@@ -1,9 +1,7 @@
 # salishsea command processor run description file template for
 # example SalishSeaCast v202111 run on nibi
-# Modified and run by Junqi on 20260627
-# Using command: pixi run -m $HOME/MEOPAR/SalishSeaCmd salishsea run /home/junqiqiu/MEOPAR/SS-run-sets/SalishSea/jqiu/v202111_test_run/nibi-example.yaml  $SCRATCH/MEOPAR/junqi_test_results
 
-email: jqiu@eoas.ubc.ca
+mail: dlatornell@eoas.ubc.ca
 MPI decomposition: 11x32
 config_name: SalishSeaCast
 run_id: 01mar23-11x32-rrg-restart
@@ -21,12 +19,12 @@ grid:
   land processor elimination: $HOME/MEOPAR/grid/bathymetry_202108.csv
 
 restart:
-  restart.nc: /projects/rrg-allen/SalishSea/nowcast-green.202111/28feb23/SalishSea_16701120_restart.nc
-  restart_trc.nc: /projects/rrg-allen/SalishSea/nowcast-green.202111/28feb23/SalishSea_16701120_restart_trc.nc
+  restart.nc: /project/rrg-allen/SalishSea/nowcast-green.202111/28feb23/SalishSea_16701120_restart.nc
+  restart_trc.nc: /project/rrg-allen/SalishSea/nowcast-green.202111/28feb23/SalishSea_16701120_restart_trc.nc
 
 forcing:
   NEMO-atmos:
-    link to: /home/junqiqiu/projects/rrg-allen/SalishSea/forcing/atmospheric/continental2.5/nemo_forcing/
+    link to: $PROJECT/SalishSea/forcing/atmospheric/continental2.5/nemo_forcing/
   bfr_coef.nc:
     link to: $HOME/MEOPAR/grid/jetty_mask_bathy202108.nc
   grid:
