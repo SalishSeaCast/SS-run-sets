@@ -1,0 +1,91 @@
+# salishsea command processor run description file template for
+# example SalishSeaCast v202111 run on nibi
+# Modified and run by Junqi on 20260828 to use CaSR forcing field and HRDPS 2.5 wind to test sensitivity.
+# Flux calculation is on.
+# Using command: pixi run -m $HOME/New_MEOPAR/SalishSeaCmd salishsea run ./test_temp.yaml /scratch/allen/test_temp/pure_casr
+
+email: sallen@eoas.ubc.ca
+MPI decomposition: 11x32
+config_name: SalishSeaCast_atmos_corrctn
+run_id: test_temp_wcorr
+account: def-allen
+walltime: 02:00:00
+
+paths:
+  NEMO code config: $PROJECT/NEMO-3.6-code/NEMOGCM/CONFIG
+  XIOS: $PROJECT/XIOS-2
+  runs directory: $SCRATCH/runs
+
+grid:
+  bathymetry: $PROJECT/grid/bathymetry_202108.nc
+  coordinates: $PROJECT/grid/coordinates_seagrid_SalishSea201702.nc
+  land processor elimination: $PROJECT/grid/bathymetry_202108.csv
+
+restart:
+  restart.nc: $SalishSea/nowcast-green.202111/28feb23/SalishSea_16701120_restart.nc
+  restart_trc.nc: $SalishSea/nowcast-green.202111/28feb23/SalishSea_16701120_restart_trc.nc
+
+# Change the forcing paths here
+
+forcing:
+  NEMO-atmos:
+    link to: /home/junqiqiu/Forcings-junqi/CaSR/
+  bfr_coef.nc:
+    link to: $PROJECT/grid/jetty_mask_bathy202108.nc
+  grid:
+    link to: $PROJECT/grid
+  rivers:
+    link to: $FORCING/rivers
+  rivers-climatology:
+    link to: $PROJECT/rivers-climatology
+  river_turb:
+    link to: $FORCING/rivers/river_turb
+  ssh:
+    link to: $FORCING/sshNeahBay/obs
+  LiveOcean:
+    link to: $FORCING/LiveOcean
+  tides:
+    link to: $PROJECT/tides
+  tracers:
+    link to: $PROJECT/tracers
+  atmos_corr:
+    link to: $PROJECT/atmos_corrections
+
+namelists:
+  namelist_cfg:
+  - ./namelist.time.01mar23_5days
+  - $PROJECT/SS-run-sets/v202111/namelist.domain
+  - .//namelist.atmos_rivers.casr_wcorr
+  - $PROJECT/SS-run-sets/v202111/namelist.light
+  - $PROJECT/SS-run-sets/v202111/namelist.lateral
+  - $PROJECT/SS-run-sets/v202111/namelist.bottom
+  - $PROJECT/SS-run-sets/v202111/namelist.tracer
+  - $PROJECT/SS-run-sets/v202111/namelist.dynamics
+  - $PROJECT/SS-run-sets/v202111/namelist.vertical
+  - $PROJECT/SS-run-sets/v202111/namelist.compute
+  namelist_smelt_cfg:
+  - $PROJECT/SS-run-sets/v202111/namelist_smelt_biology
+  - $PROJECT/SS-run-sets/v202111/namelist_smelt_rivers_opsturb
+  - $PROJECT/SS-run-sets/v202111/namelist_smelt_skog
+  namelist_top_cfg:
+  - $PROJECT/SS-run-sets/v202111/namelist_top_restart
+  - $PROJECT/SS-run-sets/v202111/namelist_top_TracerDefAndBdy
+  - $PROJECT/SS-run-sets/v202111/namelist_top_physics
+
+output:
+  XIOS servers: 1
+  domaindefs: $PROJECT/SS-run-sets/v202111/domain_def.xml
+  fielddefs: $PROJECT/SS-run-sets/v202111/field_def.xml
+  filedefs: ./file_def_1d.xml
+  iodefs: $PROJECT/SS-run-sets/v202111/iodef.xml
+  separate XIOS server: true
+
+vcs revisions:
+  git:
+  - $PROJECT/grid
+  - $PROJECT/rivers-climatology
+  - $PROJECT/SS-run-sets
+  - $PROJECT/SalishSeaCmd
+  - $PROJECT/tides
+  - $PROJECT/tracers
+  - $PROJECT/XIOS-ARCH
