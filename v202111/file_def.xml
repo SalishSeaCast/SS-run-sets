@@ -3,6 +3,7 @@
 =                                           output files definition                                        =
 =                                            Define your own files                                         =
 =                                         put the variables you want...                                    =
+=                                           Add Flux Outputs in Aug23                                      =
 ============================================================================================================
     -->
     <file_definition type="one_file" name="@expname@_@freq@_@startdate@_@enddate@" sync_freq="1d" min_digits="4">
@@ -71,6 +72,13 @@
       </file_group>
 
       <file_group id="1d" output_freq="1d"  output_level="10" compression_level="4" enabled=".TRUE.">  <!-- 1d files -->
+        <file id="file7" name_suffix="_sbfx_T" description="surface boundary fluxes">
+          <field field_ref="qlw_oce"  name="longwave_heat_flux"/>
+          <field field_ref="qsb_oce"  name="sensible_heat_flux"/>
+          <field field_ref="qla_oce"  name="latent_heat_flux"/>
+          <field field_ref="qemp_oce" name="emp_heat_flux"/>
+          <field field_ref="taum_oce" name="wind_stress"/>
+        </file>
         <file id="file11" name_suffix="_prod_T" description="biology growth rates" >
           <field field_ref="PPDIAT"/>
           <field field_ref="PPPHY"/>
